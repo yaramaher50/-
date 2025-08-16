@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>الكسوف والخسوف| تيم ناسا</title>
+    <meta
+      name="description"
+      content="موقع عربي يشرح كسوف الشمس وخسوف القمر، الفروقات، الأنواع، الأمان أثناء الرصد، ومحاكاة تفاعلية."
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="container">
+      <nav>
+        <div class="brand"><span class="dot"></span> الكسوف والخسوف</div>
+        <div class="links" style="margin-inline-start: auto">
+          <a href="#about">المقدمة</a>
+          <a href="#diff">الفرق</a>
+          <a href="#types">الأنواع</a>
+          <a href="#safety">السلامة</a>
+          <a href="#sim">محاكاة</a>
+          <a href="#faq">أسئلة</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <div class="copy card">
+          <h1>
+            كل ما تحتاجه عن <span class="pill">كسوف الشمس</span> و
+            <span class="pill">خسوف القمر</span>
+          </h1>
+          <p>
+            هذا الموقع التعليمي يشرح الظاهرة، الفروقات، الأنواع، وكيف تراقبها
+            بأمان. يتضمن محاكاة تفاعلية بسيطة يمكنك استخدامها في العروض
+            والتحديات.
+          </p>
+          <div class="actions">
+            <a class="btn primary" href="#sim">جرّب المحاكاة</a>
+            <button class="btn" id="printBtn">حفظ PDF</button>
+            <button class="btn ghost" id="shareBtn">مشاركة</button>
+          </div>
+        </div>
+        <div class="card sim" id="sim">
+          <div class="svg-wrap">
+            <!-- محاكاة الكسوف/الخسوف بسيويجي -->
+            <svg
+              id="eclipseSVG"
+              width="320"
+              height="320"
+              viewBox="0 0 320 320"
+              role="img"
+              aria-label="محاكاة الكسوف"
+            >
+              <defs>
+                <radialGradient id="sunGrad" cx="50%" cy="50%" r="60%">
+                  <stop offset="0%" stop-color="#fff3b0" />
+                  <stop offset="60%" stop-color="#ffd166" />
+                  <stop offset="100%" stop-color="#f4a261" />
+                </radialGradient>
+                <radialGradient id="moonGrad" cx="50%" cy="50%" r="60%">
+                  <stop offset="0%" stop-color="#cfd8e3" />
+                  <stop offset="70%" stop-color="#8a9bb0" />
+                  <stop offset="100%" stop-color="#5a6575" />
+                </radialGradient>
+                <radialGradient id="shadowGrad" cx="50%" cy="50%" r="60%">
+                  <stop offset="0%" stop-color="#010409" />
+                  <stop offset="100%" stop-color="#0b0f14" />
+                </radialGradient>
+              </defs>
+              <rect x="0" y="0" width="320" height="320" fill="#0b1220" />
+              <!-- الشمس / القمر المرصود -->
+              <circle
+                id="bgBody"
+                cx="160"
+                cy="160"
+                r="100"
+                fill="url(#sunGrad)"
+              />
+              <!-- الجسم العابر (قمر في الكسوف الشمسي / ظل الأرض في الخسوف) -->
+              <circle
+                id="occulter"
+                cx="160"
+                cy="160"
+                r="100"
+                fill="url(#shadowGrad)"
+                fill-opacity="0.98"
+              />
+              <!-- قرص القمر في الخسوف (لإظهار اللون الرمادي أعلى الظل) -->
+              <circle
+                id="moonDisk"
+                cx="160"
+                cy="160"
+                r="96"
+                fill="url(#moonGrad)"
+                opacity="0"
+              />
+            </svg>
+          </div>
+          <div class="controls">
+            <div class="toggle">
+              <strong>الوضع:</strong>
+              <label
+                ><input type="radio" name="mode" value="solar" checked /> كسوف
+                شمسي</label
+              >
+              <label
+                ><input type="radio" name="mode" value="lunar" /> خسوف
+                قمري</label
+              >
+            </div>
+            <div class="row">
+              <label for="offset">موضع الجسم العابر</label>
+              <input id="offset" type="range" min="-120" max="120" value="0" />
+            </div>
+            <div class="row">
+              <label for="size">الحجم الظاهري</label>
+              <input id="size" type="range" min="60" max="120" value="100" />
+            </div>
+            <small style="color: var(--muted)"
+              >حرّك المنزلقين لمشاهدة كسوف جزئي/كلي أو حلقي (عند كون الجسم
+              العابر أصغر من القرص المرصود).</small
+            >
+          </div>
+        </div>
+      </section>
+
+      <section id="about">
+        <h2 class="section-title">المقدمة</h2>
+        <div class="grid">
+          <article class="card pad">
+            <h3>ما هو الكسوف/الخسوف؟</h3>
+            <p>
+              ظاهرة تحدث عندما يحجب جرم سماوي ضوء جرم آخر نتيجة تراصف هندسي
+              بالنسبة للراصد. الكسوف يشير غالبًا إلى الشمس، والخسوف إلى القمر.
+            </p>
+          </article>
+          <article class="card pad">
+            <h3>لماذا لا يحدث كل شهر؟</h3>
+            <p>
+              لأن مدار القمر مائل بحوالي 5 درجات عن مستوى مدار الأرض حول الشمس.
+              يجب أن يمر القمر قرب <em>العقدتين</em> حتى يحدث التراصف.
+            </p>
+          </article>
+          <article class="card pad">
+            <h3>مدة الظاهرة</h3>
+            <p>
+              الكسوف الشمسي الكلي قد يدوم بضع دقائق، بينما الخسوف القمري قد يمتد
+              لساعات لأنه يتعلق بظل الأرض الأكبر.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="diff">
+        <h2 class="section-title">الفرق بين كسوف الشمس وخسوف القمر</h2>
+        <div class="card pad">
+          <div class="tabs" role="tablist" aria-label="Tabs">
+            <button
+              class="tab"
+              role="tab"
+              aria-selected="true"
+              data-target="#tab-solar"
+            >
+              كسوف الشمس
+            </button>
+            <button
+              class="tab"
+              role="tab"
+              aria-selected="false"
+              data-target="#tab-lunar"
+            >
+              خسوف القمر
+            </button>
+            <button
+              class="tab"
+              role="tab"
+              aria-selected="false"
+              data-target="#tab-quick"
+            >
+              ملخص سريع
+            </button>
+          </div>
+          <div id="tab-solar" class="tabpanel active" role="tabpanel">
+            <ul>
+              <li>القمر بين الأرض والشمس (طور المحاق).</li>
+              <li>أنواع: كلي، جزئي، حلقي، هجين.</li>
+              <li>
+                المشاهدة: <strong>خطرة بالعين المجردة</strong> — يلزم مرشّح شمسي
+                معتمد.
+              </li>
+            </ul>
+          </div>
+          <div id="tab-lunar" class="tabpanel" role="tabpanel">
+            <ul>
+              <li>الأرض بين الشمس والقمر (طور البدر).</li>
+              <li>أنواع: كلي، جزئي، شبه ظل.</li>
+              <li>
+                المشاهدة: <strong>آمنة بالعين</strong>، ومن الأفضل استخدام
+                منظار/تلسكوب بسيط.
+              </li>
+            </ul>
+          </div>
+          <div id="tab-quick" class="tabpanel" role="tabpanel">
+            <div class="grid">
+              <div class="card pad">
+                <h4>الموضع</h4>
+                <p>شمسي: القمر يحجب الشمس. / قمري: ظل الأرض يحجب القمر.</p>
+              </div>
+              <div class="card pad">
+                <h4>التكرار</h4>
+                <p>
+                  شمسي ظاهر محليًا ضمن مسار ضيق. / قمري يُرى في نصف الأرض
+                  الليلي.
+                </p>
+              </div>
+              <div class="card pad">
+                <h4>الأمان</h4>
+                <p>شمسي يحتاج مرشّحات معتمدة. / قمري آمن تمامًا.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="types">
+        <h2 class="section-title">الأنواع والصور الذهنية</h2>
+        <div class="grid">
+          <article class="card pad">
+            <h3>كسوف كلي</h3>
+            <p>
+              القمر يغطي قرص الشمس بالكامل، تظهر الهالة الشمسية (الكورونا)
+              لثوانٍ إلى دقائق.
+            </p>
+          </article>
+          <article class="card pad">
+            <h3>كسوف حلقي</h3>
+            <p>
+              القمر أصغر ظاهرًا، فتظهر «حلقة نارية». يحدث عندما يكون القمر أبعد
+              (الأوج).
+            </p>
+          </article>
+          <article class="card pad">
+            <h3>كسوف جزئي وهجين</h3>
+            <p>
+              جزئي: تغطية جزئية. هجين: يختلف بين كلي وحلقي على طول المسار بسبب
+              انحناء الأرض.
+            </p>
+          </article>
+          <article class="card pad">
+            <h3>خسوف كلي</h3>
+            <p>
+              القمر يأخذ لونًا نحاسيًا بسبب انكسار ضوء الشمس عبر الغلاف الجوي
+              للأرض.
+            </p>
+          </article>
+          <article class="card pad">
+            <h3>خسوف جزئي</h3>
+            <p>
+              جزء من قرص القمر يدخل في ظل الأرض (Umbra) بينما الباقي يظل مضاءً.
+            </p>
+          </article>
+          <article class="card pad">
+            <h3>خسوف شبه ظل</h3>
+            <p>القمر يمر في منطقة شبه الظل (Penumbra) فيخفت ضوؤه قليلًا فقط.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="safety">
+        <h2 class="section-title">السلامة أثناء رصد الكسوف الشمسي</h2>
+        <div class="checklist">
+          <div class="check">
+            <span>✅</span> استخدم
+            <strong>نظارات كسوف معتمدة ISO 12312-2</strong> فقط. لا تستخدم
+            نظارات شمس عادية.
+          </div>
+          <div class="check">
+            <span>✅</span> افحص المرشّحات من الخدوش والتمزقات قبل الاستخدام.
+          </div>
+          <div class="check">
+            <span>✅</span> استخدم طريقة الإسقاط (كاميرا الثقب) للأطفال
+            والمبتدئين.
+          </div>
+          <div class="check">
+            <span>⚠️</span> لا تنظُر للشمس بالعين المجردة أو عبر كاميرا/منظار
+            بدون مرشّح أمام العدسة.
+          </div>
+          <div class="check">
+            <span>⚠️</span> أزِل المرشح فقط أثناء لحظة الكلية التامة (إن وُجدت)
+            وتحت إشراف شخص متمرس.
+          </div>
+        </div>
+      </section>
+
+      <section id="faq">
+        <h2 class="section-title">أسئلة شائعة</h2>
+        <details>
+          <summary>لماذا تتغيّر المدة والمسار من كسوف لآخر؟</summary>
+          <p>
+            يتعلق ذلك بالمسافات اللحظية بين الأرض والقمر والشمس، وسرعاتها
+            النسبية، وزاوية التقاطع مع سطح الأرض.
+          </p>
+        </details>
+        <details>
+          <summary>هل يمكن التنبؤ بكل الكسوفات القادمة؟</summary>
+          <p>
+            نعم بدقة عالية باستخدام دورات مثل «ساروس»، لكن الرصد المحلي يعتمد
+            على الطقس والموقع الجغرافي.
+          </p>
+        </details>
+        <details>
+          <summary>هل الخسوف يؤثر على السلوكيات؟</summary>
+          <p>
+            لا يوجد دليل علمي على تأثيرات بشرية مباشرة؛ قد تتأثر بعض الحيوانات
+            مؤقتًا بتغير الضوء.
+          </p>
+        </details>
+      </section>
+
+      <section id="data">
+        <h2 class="section-title">أمثلة مواعيد قادمة (قابلة للتحديث)</h2>
+        <div class="card pad">
+          <table style="width: 100%; border-collapse: collapse">
+            <thead>
+              <tr
+                style="text-align: right; border-bottom: 1px solid var(--ring)"
+              >
+                <th style="padding: 8px">التاريخ</th>
+                <th style="padding: 8px">الظاهرة</th>
+                <th style="padding: 8px">النوع</th>
+                <th style="padding: 8px">المناطق المرئية تقريبًا</th>
+              </tr>
+            </thead>
+            <tbody id="eventsBody">
+              <tr>
+                <td style="padding: 8px">13 أكتوبر 2023</td>
+                <td style="padding: 8px">كسوف شمسي</td>
+                <td style="padding: 8px">حلقي</td>
+                <td style="padding: 8px">الأمريكيتان</td>
+              </tr>
+              <tr>
+                <td style="padding: 8px">8 أبريل 2024</td>
+                <td style="padding: 8px">كسوف شمسي</td>
+                <td style="padding: 8px">كلي</td>
+                <td style="padding: 8px">أمريكا الشمالية</td>
+              </tr>
+              <tr>
+                <td style="padding: 8px">18 سبتمبر 2024</td>
+                <td style="padding: 8px">خسوف قمري</td>
+                <td style="padding: 8px">جزئي</td>
+                <td style="padding: 8px">مناطق واسعة</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="about-us">
+        <h2>About-US</h2>
+        <div class="card-about">
+          <div class="carded">
+            <img src="./R.png" />
+            <h3>yara Maher</h3>
+            <p>
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Id ipsum
+              illum a cupiditate velit mollitia!
+            </p>
+          </div>
+          <div class="carded">
+            <img src="./R.png" />
+            <h3>Aml Mansoura</h3>
+            <p>
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Id ipsum
+              illum a cupiditate velit mollitia!
+            </p>
+          </div>
+          <div class="carded">
+            <img src="./R.png" />
+            <h3>Mickel</h3>
+            <p>
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Id ipsum
+              illum a cupiditate velit mollitia!
+            </p>
+          </div>
+          <div class="carded">
+            <img src="./R.png" />
+            <h3>George</h3>
+            <p>
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Id ipsum
+              illum a cupiditate velit mollitia!
+            </p>
+          </div>
+          <div class="carded">
+            <img src="./R.png" />
+            <h3>Abanoub</h3>
+            <p>
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Id ipsum
+              illum a cupiditate velit mollitia!
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
